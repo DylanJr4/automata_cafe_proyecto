@@ -17,12 +17,12 @@ class AFD:
     'F' : Café entregado (Estado de Aceptación)
     """
     def __init__(self):
-        # Estados definidos según la imagen
+        # Estados definidos
         self.estados = {'A', 'B', 'C', 'D', 'E', 'F'}
         self.estado_inicial = 'A'
         self.estados_aceptacion = {'F'}
         
-        # Tabla de transiciones del AFD (Punto 5 de la imagen)
+        # Tabla de transiciones del AFD
         self.transiciones = {
             'A': {'1': 'B', '2': 'C'},
             'B': {'1': 'C', '2': 'D'},
@@ -47,7 +47,7 @@ class AFD:
                 estado_actual = self.transiciones[estado_actual][simbolo]
                 recorrido.append(estado_actual)
             else:
-                # Transición no definida (estado muerto / rechazo)
+                # Transición no definida (estado rechazo)
                 recorrido.append('Ø')
                 estado_actual = 'Ø'
                 break
@@ -58,7 +58,7 @@ class AFD:
 def ejecutar_casos_de_prueba():
     afd = AFD()
     
-    # Casos de uso de la tabla 6 de la imagen
+    # Casos de uso 
     casos_prueba = [
         {"id": 1, "entrada": "1 1 1 c", "esperado": True},
         {"id": 2, "entrada": "1 2 c", "esperado": True},
